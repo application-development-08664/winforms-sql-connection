@@ -1,24 +1,37 @@
-using MySql.Data.MySqlClient;
-
 namespace TestWins.Model;
+
+// dotnet add package MySql.Data
+using MySql.Data.MySqlClient;
 
 public class ConnectionSql
 {
     private readonly string _connectionString = "server=localhost;database=student;uid=root;pwd=root";
+    private MySqlConnection _conn;
 
     public MySqlConnection connectSql()
     {
+        Console.WriteLine("Connecting to DB");
+
+        _conn = new MySqlConnection(_connectionString);
+
         try
         {
-            var conn = new MySqlConnection(_connectionString);
-            conn.Open();
+            _conn.Open();
             Console.WriteLine("Database connection successful");
-            return conn;
         }
         catch (Exception ex)
         {
             Console.WriteLine("Database connection failed: " + ex.Message);
-            throw;
+        }
+return _conn;
+    }
+
+    public void closeSql()
+    {
+        if (_conn != null && _conn.State == System.Data.ConnectionState.Open)
+        {
+            _conn.Close();
+            Console.WriteLine("Database connection closed");
         }
     }
 }
